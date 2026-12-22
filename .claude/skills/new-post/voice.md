@@ -4,9 +4,10 @@ Distilled from every post in `_posts/` (2011â€“2015) and `about.md`. Re-read 2â€
 example posts below before drafting; they are the real source of truth.
 
 ## Who is talking
-- Narrator is **Jim**, writing in first person ("I", "we", "my wife"). Bethany is the main
+- Narrator is **Jim**, writing in first person ("I", "we", "my wife"). B is the main
   maker (sewing, knitting, stitching, screen printing); Jim does block/screen prints and writing.
-- When Bethany made it, Jim is the proud, slightly awed, joking spouse: "Bethany selflessly
+- **Always call her "B" in post text**, never "Bethany". (The `maker: bethany` key stays as is.)
+- When B made it, Jim is the proud, slightly awed, joking spouse: "B selflessly
   engineered this marvel", "my wife's expert hand". Credit her by name and clearly.
 - Jim's own work gets **self-deprecation**: "Jim having no idea what he was doing",
   "The results, as you can see, are mixed", "a bit too hastily cut to call art".
@@ -17,7 +18,7 @@ example posts below before drafting; they are the real source of truth.
 ## Tone moves (use one or two per post, not all)
 - **Mock-epic / overwrought narration** of a humble object: the hawk onesie told like a nature
   documentary, the "Spartan rabbit" whose stories "are not meant for children's ears".
-- **Deadpan undercut** right after the grand bit: "On a different note, this was Bethany's first
+- **Deadpan undercut** right after the grand bit: "On a different note, this was B's first
   screenprint". "And by full of things - I mean they poop."
 - **Alliteration runs**, especially near the end: "The perfect pullover for the prodigy of a
   person of the pharmacy persuasion", "porting the provisions to provide after producing new
@@ -49,7 +50,7 @@ example posts below before drafting; they are the real source of truth.
 - Inventing facts (dates, patterns, who made it, recipient). If unknown, leave it out or ask.
 
 ## Best examples to re-read
-- `_posts/2014-01-18-backpack.md`: Bethany sewing, credit pattern, wry ending
+- `_posts/2014-01-18-backpack.md`: B sewing, credit pattern, wry ending
 - `_posts/2011-11-21-owl_diaper.md`: deadpan baby humor
 - `_posts/2011-10-22-hygieia_shirt.md`: history tangent + alliteration close
 - `_posts/2015-02-15-moped_print.md`: Jim's print, self-deprecating, sentimental

@@ -19,7 +19,7 @@ What does one do with one's hands? It's a question that has plagued mankind, and
 
 The [Ojai chore coat](https://www.taylorstitch.com/products/ojai-jacket-in-organic-navy-foundation-twill-2307) from Taylor Stitch has an answer: a double pocket system. Drop your hands in from the top. Slide them in from the side. However you choose to shove, there is a pocket prepared to receive you.
 
-We loved it so much that Bethany copied it, using the pin prick technique she learned in sewing class. You pin the coat down over paper and prick along every seam, until the holes add up to a pattern. The coat gets to keep its stitches, and you get to make as many more as you please.
+We loved it so much that B copied it, using the pin prick technique she learned in sewing class. You pin the coat down over paper and prick along every seam, until the holes add up to a pattern. The coat gets to keep its stitches, and you get to make as many more as you please.
 
 And so she did. The tan one is cozy boiled wool. The navy, caught here mid-construction, is 100% linen, destined for summer travels in Europe.
 

@@ -72,8 +72,8 @@ Read `.claude/skills/new-post/voice.md`, then re-read 2–3 of the example posts
   page like `baby.html`; only do that if the user asks.
 - `maker`: who made it, from `makers` in `_config.yml`: `jim` (shown as "Jimmy") or `bethany`
   (shown as "B"); a list `[jim, bethany]` for joint work. Infer from the context (first-person
-  notes from Bethany → `bethany`); prints are usually Jim's but not always (the Rabbit Shirt
-  screenprint is Bethany's). If unclear, ask. Shown as a byline and drives the "by jimmy" /
+  notes from B → `bethany`); prints are usually Jim's but not always (the Rabbit Shirt
+  screenprint is B's). If unclear, ask. Shown as a byline and drives the "by jimmy" /
   "by b" pages.
 - `date`: shown on the post page and used to sort the front page. Default to **when the photos
   were taken**: the latest `taken` among the chosen photos in `manifest.json` whose

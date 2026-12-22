@@ -11,7 +11,7 @@ images:
   - linen_shift_dress/linen_shift_dress2.jpg
 ---
 
-This shift dress came to Bethany in a fever dream. Or, more accurately, in an advertisement from Quince, which in our house is roughly the same thing.
+This shift dress came to B in a fever dream. Or, more accurately, in an advertisement from Quince, which in our house is roughly the same thing.
 
 Rather than simply buy it, B took on the challenge of recreating it from the picture alone, with the bonus of choosing her own quality fabric and her own fit. Completely self drafted: no pattern, no instructions, just a magazine page stuck to the fridge and sheer determination.
 
