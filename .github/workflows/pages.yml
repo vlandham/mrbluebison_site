@@ -2,9 +2,9 @@ name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: ["gh-pages"]
+    branches: ["main"]
   pull_request:
-    branches: ["gh-pages"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:

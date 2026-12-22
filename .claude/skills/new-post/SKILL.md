@@ -116,5 +116,5 @@ Read 1–2 of the generated 800×480 images to confirm crops look right; re-run 
 
 ## 6. Finish
 
-Show `git status`, summarize the files. Commit only when the user asks (branch `gh-pages`
+Show `git status`, summarize the files. Commit only when the user asks (branch `main`
 deploys directly to the live site via GitHub Pages, so confirm before pushing).
