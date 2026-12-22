@@ -49,7 +49,7 @@ need a closer look (crop decisions, details for the text). Don't read originals.
   exactly those photos. The contact sheets label each photo with its number and filename.
 - Otherwise propose: 3–6 photos, best first, no near-duplicates, no blurry shots. Prefer
   photos of the *made thing*. For a curated local folder, propose an order for all of them.
-- Every image becomes **800×480 (5:3 landscape)**; thumbnails **200×135**. For each photo pick:
+- Every image becomes **800×480 (5:3 landscape)**; thumbnails **480×324**. For each photo pick:
   - a crop position: `center` (default), `top`, `bottom`, `left`, `right`, or a number `0..1`
     for vertical position (`0.3` = upper third), which is often better than `top` for tall photos;
   - or `fit`: no crop, the whole photo centered on white. Use it for tall photos where cropping
@@ -57,7 +57,7 @@ need a closer look (crop decisions, details for the text). Don't read originals.
   Check the previews' proportions (`width`/`height` in `manifest.json`) and say which photos
   will lose a lot to cropping.
 - Thumbnail: defaults to the first image, cropped (never `fit`). Pick another with `--thumb`
-  when a different photo reads better as a tiny square-ish tile (usually a close, simple shot).
+  when a different photo reads better as a small tile (usually a close, simple shot).
 - Tell the user the sheet path so they can open it themselves (`open <path>`).
 
 ## 4. Draft the post

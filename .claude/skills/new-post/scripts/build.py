@@ -15,7 +15,7 @@ gravity is center (default), top, bottom, left, right, fit (no crop: whole photo
 centered on white, good for tall photos), or a number
 0..1 for vertical position (0=top, 0.3=upper third, 1=bottom) — which part of the photo
 to keep when cropping to the site's 800x480 slideshow frame.
---thumb takes the same spec and makes the 200x135 thumbnail (default: the first image).
+--thumb takes the same spec and makes the 480x324 thumbnail (default: the first image).
 Also prints the suggested post date: the latest camera date among the chosen photos.
 
 Writes img/<slug>/<slug>1.jpg ... and img/thumb/<slug>.jpg relative to --site
@@ -33,7 +33,7 @@ from pillow_heif import register_heif_opener
 register_heif_opener()
 
 SLIDE = (800, 480)
-THUMB = (200, 135)
+THUMB = (480, 324)
 FIT = "fit"  # no crop: whole photo centered on white
 GRAVITY = {"fit": FIT, "center": (0.5, 0.5), "top": (0.5, 0.0), "bottom": (0.5, 1.0),
            "left": (0.0, 0.5), "right": (1.0, 0.5)}

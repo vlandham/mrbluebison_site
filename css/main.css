@@ -136,7 +136,7 @@ ul ul ul li {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, calc(50% - 10px)), 1fr));
   gap: 24px 20px;
 }
 
@@ -161,7 +161,7 @@ a.all_thumb {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 200 / 135;
+  aspect-ratio: 480 / 324;
   object-fit: cover;
 }
 
