@@ -12,7 +12,7 @@ images:
   - silk_scrap_dresses/silk_scrap_dresses3.jpg
 ---
 
-Whenever a silk shirt in our house gets torn or stained, I know where it's headed: B's scrap pile. Sooner or later, it comes back out as part of a dress.
+Whenever a silk garment gets torn or stained, I know where it's headed: B's scrap pile. Sooner or later, it comes back out as part of a dress.
 
 Both of these dresses are made entirely from those reclaimed scraps. The first sets long panels of bold florals, smoky prints, slate blue and olive into a full, swingy skirt. The second, a year later, stacks the scraps into three tiers of stripes, feathers and florals.
 
