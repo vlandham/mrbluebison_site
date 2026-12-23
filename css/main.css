@@ -460,6 +460,53 @@ nav ul li a.in-post {
   color: white;
 }
 
+/* Nav buttons: a raised edge that lifts on hover and presses in on click.
+   The current page's button stays pressed in. */
+nav ul li a {
+  --edge: #b5b5b5;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 var(--edge);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.15s ease-out;
+}
+
+nav ul li a.in-post {
+  --edge: #235a96;
+}
+
+@media (hover: hover) {
+  nav ul li a:hover {
+    background-color: #e8e8e8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 var(--edge);
+  }
+  nav ul li a.in-post:hover {
+    background-color: #3d8ade;
+  }
+}
+
+nav ul li a:active,
+nav ul li a[aria-current="page"],
+nav ul li a[aria-current="page"]:hover {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--edge);
+}
+
+nav ul li a[aria-current="page"]:hover {
+  background-color: #3d3d3d;
+  color: white;
+}
+
+nav ul li a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav ul li a {
+    transition: none;
+  }
+}
+
 /* Post photo carousel: a scroll-snap strip, enhanced by js/carousel.js */
 .carousel {
   position: relative;
@@ -596,12 +643,25 @@ nav ul li a.in-post {
   background: #3d3d3d;
 }
 
+/* Category heading: plain serif, with a running stitch that sews itself in on load */
+.section-title {
+  margin-bottom: 16px;
+}
+
 .section-title span {
-  font-family: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: bold;
-  padding: 5px 10px 5px 10px;
-  background-color: #3d3d3d;
-  color: white;
+  padding-bottom: 5px;
+  background: repeating-linear-gradient(to right, #327ccb 0 9px, transparent 9px 15px) 0 100% / 100% 3px no-repeat;
+  animation: sew-in 0.7s ease-out;
+}
+
+@keyframes sew-in {
+  from { background-size: 0 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title span {
+    animation: none;
+  }
 }
 
 footer {
