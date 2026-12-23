@@ -203,7 +203,7 @@ h2#logo a {
    swish. Layered like a screen print: base colour, then blue (on hover or
    focus, slightly off-register), then the ink lines on top. */
 .bison {
-  --bison-base: #b98a5e;
+  --bison-base: #d0cbc4;
   --bison-blue: #327ccb;
   position: relative;
   display: inline-block;
