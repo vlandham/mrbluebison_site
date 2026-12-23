@@ -200,8 +200,11 @@ h2#logo a {
 }
 
 /* The bison: the same drawing twice, clipped to body and tail so the tail can
-   swish. Hover or focus prints him blue, slightly off-register. */
+   swish. Layered like a screen print: base colour, then blue (on hover or
+   focus, slightly off-register), then the ink lines on top. */
 .bison {
+  --bison-base: #b98a5e;
+  --bison-blue: #327ccb;
   position: relative;
   display: inline-block;
 }
@@ -211,6 +214,8 @@ h2#logo a {
 }
 
 .bison-part img {
+  position: relative;
+  z-index: 1;
   display: block;
 }
 
@@ -223,16 +228,22 @@ h2#logo a {
   inset: 0;
   clip-path: polygon(83.3% 12%, 105% 12%, 105% 39%, 88.7% 39%, 88.7% 34.4%, 86.3% 33.3%, 83.3% 28.7%);
   transform-origin: 87.3% 33.5%;
+  /* a little shake every 14s; the negative delay brings the first one at about 4s */
+  animation: idle-shake 14s ease-in-out -9s infinite;
 }
 
+.bison-part::before,
 .bison-part::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #4a9df0;
-  -webkit-mask: url(../img/logo@3x.png) 0 0 / 100% 100% no-repeat;
-  mask: url(../img/logo@3x.png) 0 0 / 100% 100% no-repeat;
-  mix-blend-mode: multiply;
+  background: var(--bison-base);
+  -webkit-mask: url(../img/bison_shape.png) 0 0 / 100% 100% no-repeat;
+  mask: url(../img/bison_shape.png) 0 0 / 100% 100% no-repeat;
+}
+
+.bison-part::after {
+  background: var(--bison-blue);
   transform: translate(1.5%, 2%);
   clip-path: circle(0% at 40% 50%); /* spreads outwards from his chest */
   transition: clip-path 0.6s ease-out;
@@ -250,6 +261,14 @@ h2#logo a {
   animation: swish 0.9s ease-in-out 2;
 }
 
+@keyframes idle-shake {
+  0%, 93%, 100% { transform: rotate(0); }
+  94.5% { transform: rotate(-12deg); }
+  96% { transform: rotate(9deg); }
+  97.5% { transform: rotate(-7deg); }
+  99% { transform: rotate(4deg); }
+}
+
 @keyframes swish {
   0%, 100% { transform: rotate(0); }
   20% { transform: rotate(-20deg); }
@@ -257,11 +276,81 @@ h2#logo a {
   75% { transform: rotate(-10deg); }
 }
 
+/* 404: he ambles out of the picture; hover and he backs up, blue */
+.lost-scene {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+/* a running stitch for the ground */
+.lost-scene::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  border-top: 3px dashed #bbb;
+}
+
+.lost-walk {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  width: 42%;
+  transform: translateX(-55%);
+  transition: transform 0.9s ease-in-out;
+  animation: amble 4s ease-out;
+}
+
+.lost-scene:hover .lost-walk {
+  transform: translateX(12%);
+}
+
+.lost-bison {
+  display: block;
+  animation: plod 0.5s ease-in-out 7.5 alternate; /* the half step ends him level */
+}
+
+.lost-bison .bison-tail {
+  animation:
+    tail-sway 0.5s ease-in-out 7.5 alternate,
+    idle-shake 14s ease-in-out 4s infinite;
+}
+
+.lost-scene:hover .bison-part::after {
+  clip-path: circle(90% at 40% 50%);
+}
+
+.lost-scene:hover .bison-tail {
+  animation: swish 0.9s ease-in-out 2;
+}
+
+@keyframes amble {
+  from { transform: translateX(120%); }
+}
+
+@keyframes plod {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1deg) translateY(-1.5%); }
+}
+
+@keyframes tail-sway {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bison-part::after {
+  .bison-part::after,
+  .lost-walk {
     transition: none;
   }
-  #top .bison .bison-tail {
+  #top .bison .bison-tail,
+  .lost-walk,
+  .lost-bison,
+  .lost-scene .bison .bison-tail {
     animation: none;
   }
 }

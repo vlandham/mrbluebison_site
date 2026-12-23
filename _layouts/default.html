@@ -8,10 +8,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Josefin+Slab">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/skeleton.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/skeleton.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/main.css">
 </head>
 
 <body>
@@ -20,8 +20,8 @@
     <div class="two columns sidebar">
       <div id="top">
         <a class="bison" href="/">
-          <span class="bison-part bison-body"><img src="img/logo.png" srcset="img/logo@2x.png 2x, img/logo@3x.png 3x" width="100" height="65" alt="Mr. Blue Bison"></span>
-          <span class="bison-part bison-tail"><img src="img/logo.png" srcset="img/logo@2x.png 2x, img/logo@3x.png 3x" width="100" height="65" alt=""></span>
+          <span class="bison-part bison-body"><img src="/img/bison_ink.png" width="100" height="65" alt="Mr. Blue Bison"></span>
+          <span class="bison-part bison-tail"><img src="/img/bison_ink.png" width="100" height="65" alt=""></span>
         </a>
         <h2 id="logo"><a href="/">Mr. <span class="blue">Blue</span> Bison</a></h2>
       </div>
@@ -30,9 +30,9 @@
           <li><a id="all" href="/" {% if page.categories contains "all" %}aria-current="page"{% endif %}>all</a></li>
           {%- for cat in site.nav_categories %}
           {%- if page.layout == "item" %}
-          <li><a id="{{ cat }}" href="{{ cat }}.html" {% if page.categories contains cat %}class="in-post"{% endif %}>{{ cat }}</a></li>
+          <li><a id="{{ cat }}" href="/{{ cat }}.html" {% if page.categories contains cat %}class="in-post"{% endif %}>{{ cat }}</a></li>
           {%- else %}
-          <li><a id="{{ cat }}" href="{{ cat }}.html" {% if page.categories contains cat %}aria-current="page"{% endif %}>{{ cat }}</a></li>
+          <li><a id="{{ cat }}" href="/{{ cat }}.html" {% if page.categories contains cat %}aria-current="page"{% endif %}>{{ cat }}</a></li>
           {%- endif %}
           {%- endfor %}
         </ul>
@@ -40,11 +40,11 @@
           {%- assign page_makers = page.maker | join: "," | split: "," %}
           {%- for m in site.makers %}
           {%- if page.maker_page == m.key %}
-          <li><a id="by_{{ m.key }}" href="{{ m.page }}" aria-current="page">{{ m.label | downcase }}</a></li>
+          <li><a id="by_{{ m.key }}" href="/{{ m.page }}" aria-current="page">{{ m.label | downcase }}</a></li>
           {%- elsif page.layout == "item" and page_makers contains m.key %}
-          <li><a id="by_{{ m.key }}" href="{{ m.page }}" class="in-post">{{ m.label | downcase }}</a></li>
+          <li><a id="by_{{ m.key }}" href="/{{ m.page }}" class="in-post">{{ m.label | downcase }}</a></li>
           {%- else %}
-          <li><a id="by_{{ m.key }}" href="{{ m.page }}">{{ m.label | downcase }}</a></li>
+          <li><a id="by_{{ m.key }}" href="/{{ m.page }}">{{ m.label | downcase }}</a></li>
           {%- endif %}
           {%- endfor %}
         </ul>
@@ -66,7 +66,7 @@
       </main>
 
       <footer>
-        <p><a href="/">home</a> | <a href="about.html">about</a></p>
+        <p><a href="/">home</a> | <a href="/about.html">about</a></p>
         <p>&copy; 2011 - {{ site.time | date: "%Y" }} Jim &amp; B Vallandingham</p>
       </footer>
     </div>
