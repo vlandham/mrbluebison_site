@@ -187,6 +187,59 @@ footer a:focus-visible {
   outline-offset: 3px;
 }
 
+/* Grid hover: the photo leans in a little inside its frame, the title turns
+   bison blue, and a running stitch sews itself in underneath */
+.thumb > a {
+  overflow: hidden;
+}
+
+.thumb img {
+  transition: transform 0.6s ease-out;
+}
+
+.thumb-title a {
+  transition: color 0.3s ease-out;
+}
+
+.thumb-title span {
+  padding-bottom: 3px;
+  background: repeating-linear-gradient(to right, #327ccb 0 6px, transparent 6px 10px) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.5s ease-out;
+}
+
+@media (hover: hover) {
+  .thumb:hover img {
+    transform: scale(1.04);
+  }
+  .thumb:hover .thumb-title a {
+    color: #327ccb;
+  }
+  .thumb:hover .thumb-title span {
+    background-size: 100% 2px;
+  }
+}
+
+.thumb:has(a:focus-visible) img {
+  transform: scale(1.04);
+}
+.thumb:has(a:focus-visible) .thumb-title a {
+  color: #327ccb;
+}
+.thumb:has(a:focus-visible) .thumb-title span {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb .thumb-title a,
+  .thumb .thumb-title span {
+    transition: none;
+  }
+  .thumb a img {
+    transform: none !important;
+    transition: none;
+  }
+}
+
 .blue {
   color: #327ccb;
   /* color: #3D52AE; */
