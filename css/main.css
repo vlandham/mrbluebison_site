@@ -502,8 +502,9 @@ nav ul li a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  nav ul li a {
-    transition: none;
+  nav ul li a,
+  footer .footer-home {
+    transition: none !important;
   }
 }
 
@@ -780,6 +781,41 @@ footer {
   }
   .thumb-title {
     font-size: 15px;
+  }
+  /* Footer: a big home button for getting back to the list, with about as a
+     small link at the very bottom */
+  footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 24px;
+  }
+  .footer-links {
+    display: contents;
+  }
+  .footer-sep {
+    display: none;
+  }
+  footer .footer-home {
+    margin-bottom: 24px;
+    padding: 12px 40px;
+    border-radius: 999px;
+    background: #ddd;
+    box-shadow: 0 3px 0 #b5b5b5;
+    color: #555;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  }
+  footer .footer-home:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #b5b5b5;
+  }
+  footer .footer-about {
+    order: 1;
+    padding: 8px 16px;
+    color: #777;
+    font-size: 13px;
   }
   .carbonad {
     display: none;
