@@ -7,7 +7,7 @@ div.container {
 .skip-link {
   position: absolute;
   left: -9999px;
-  z-index: 1;
+  z-index: 3;
   padding: 10px 14px;
   background: #fff;
   color: #222;
@@ -19,10 +19,6 @@ div.container {
 }
 
 /* Doc nav */
-nav {
-  position: fixed;
-  width: 160px;
-}
 #logo {
   margin-bottom: 20px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -203,11 +199,89 @@ h2#logo a {
   padding-top: 0;
 }
 
+/* The bison: the same drawing twice, clipped to body and tail so the tail can
+   swish. Hover or focus prints him blue, slightly off-register. */
+.bison {
+  position: relative;
+  display: inline-block;
+}
+
+.bison-part {
+  display: block;
+}
+
+.bison-part img {
+  display: block;
+}
+
+.bison-body {
+  clip-path: polygon(-5% -5%, 105% -5%, 105% 12%, 83.3% 12%, 83.3% 28.7%, 86.3% 32.3%, 88.7% 33.3%, 88.7% 39%, 105% 39%, 105% 105%, -5% 105%);
+}
+
+.bison-tail {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(83.3% 12%, 105% 12%, 105% 39%, 88.7% 39%, 88.7% 34.4%, 86.3% 33.3%, 83.3% 28.7%);
+  transform-origin: 87.3% 33.5%;
+}
+
+.bison-part::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #4a9df0;
+  -webkit-mask: url(../img/logo@3x.png) 0 0 / 100% 100% no-repeat;
+  mask: url(../img/logo@3x.png) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  transform: translate(1.5%, 2%);
+  clip-path: circle(0% at 40% 50%); /* spreads outwards from his chest */
+  transition: clip-path 0.6s ease-out;
+}
+
+#top:hover .bison-part::after,
+#top:active .bison-part::after,
+.bison:focus-visible .bison-part::after {
+  clip-path: circle(90% at 40% 50%);
+}
+
+#top:hover .bison-tail,
+#top:active .bison-tail,
+.bison:focus-visible .bison-tail {
+  animation: swish 0.9s ease-in-out 2;
+}
+
+@keyframes swish {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-20deg); }
+  50% { transform: rotate(16deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bison-part::after {
+    transition: none;
+  }
+  #top .bison .bison-tail {
+    animation: none;
+  }
+}
+
+/* Logo and nav stay put together; on short windows the sidebar scrolls itself */
+@media only screen and (min-width: 768px) {
+  .container .columns.sidebar {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-x: hidden; /* the swishing tail shouldn't add a scrollbar */
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
 nav {
+  display: flow-root;
   margin-top: 15px;
   width: 96px;
-  position: fixed;
-  /* width: 160px; */
 }
 
 nav ul li {
@@ -434,28 +508,41 @@ footer {
   }
 
   /* Nav as one sideways-scrolling row of chips, edge to edge,
-     fading out at the right to hint there is more */
+     fading out at the right to hint there is more. It sticks to the top;
+     display: contents lets it stick for the whole page, not just the sidebar. */
+  .container .columns.sidebar {
+    display: contents;
+  }
+  #content {
+    scroll-margin-top: 64px;
+  }
   nav {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
     display: flex;
     align-items: center;
     gap: 6px;
     width: auto;
-    margin: 14px -16px 20px;
-    padding: 0 16px;
+    margin: 6px -16px 12px;
+    padding: 8px 0 8px 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
   }
   nav::-webkit-scrollbar {
     display: none;
   }
   nav::after {
-    /* room to scroll the last chip clear of the fade */
+    /* the fade: pinned to the right edge, past the last chip at the end */
     content: "";
-    flex: 0 0 24px;
+    position: sticky;
+    right: 0;
+    flex: 0 0 40px;
+    align-self: stretch;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff);
+    pointer-events: none;
   }
   nav ul {
     display: flex;
@@ -516,6 +603,11 @@ footer {
 
 /* iPad Portrait/Browser */
 @media only screen and (min-width: 768px) and (max-width: 959px) {
+  /* Wider than its column, borrowing from the empty space beside it */
+  .container .two.columns.sidebar {
+    width: 124px;
+    margin-right: -38px;
+  }
   nav {
     width: 124px;
   }
